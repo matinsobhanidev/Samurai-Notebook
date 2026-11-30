@@ -1,0 +1,32 @@
+{
+  "name": "samurai-notebook",
+  "productName": "Samurai Notebook",
+  "version": "3.2.0",
+  "description": "Samurai-themed desktop notebook",
+  "author": "Matin Sobhani",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": { "electron": "^33.0.0", "electron-builder": "^25.0.0" },
+  "build": {
+    "appId": "com.matin.samurainotebook",
+    "productName": "Samurai Notebook",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "index.html", "app.js", "editor.js", "burn.js", "assets/**/*", "package.json"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "assets/icon.ico" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Samurai Notebook",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Samurai-Notebook-Setup-${version}.${ext}"
+    }
+  }
+}
